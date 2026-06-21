@@ -3,3 +3,5 @@ vendor/
 .cursor/
 .idea/
 tmp/
+new_release.php
+memory3.md
