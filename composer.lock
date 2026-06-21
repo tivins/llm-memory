@@ -1,0 +1,217 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "83f8e0964cb76ad5ad1b9acd7efef2e6",
+    "packages": [
+        {
+            "name": "firebase/php-jwt",
+            "version": "v7.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/googleapis/php-jwt.git",
+                "reference": "b374a5d1a4f1f67fadc2165cdb284645945e2fc0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/b374a5d1a4f1f67fadc2165cdb284645945e2fc0",
+                "reference": "b374a5d1a4f1f67fadc2165cdb284645945e2fc0",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "guzzlehttp/guzzle": "^7.4",
+                "phpfastcache/phpfastcache": "^9.2",
+                "phpseclib/phpseclib": "~3.0",
+                "phpspec/prophecy-phpunit": "^2.0",
+                "phpunit/phpunit": "^9.5",
+                "psr/cache": "^2.0||^3.0",
+                "psr/http-client": "^1.0",
+                "psr/http-factory": "^1.0"
+            },
+            "suggest": {
+                "ext-sodium": "Support EdDSA (Ed25519) signatures",
+                "paragonie/sodium_compat": "Support EdDSA (Ed25519) signatures when libsodium is not present",
+                "phpseclib/phpseclib": "Support PS256 (RSASSA-PSS) signatures"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Firebase\\JWT\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Neuman Vong",
+                    "email": "neuman+pear@twilio.com",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Anant Narayanan",
+                    "email": "anant@php.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "A simple library to encode and decode JSON Web Tokens (JWT) in PHP. Should conform to the current spec.",
+            "homepage": "https://github.com/googleapis/php-jwt",
+            "keywords": [
+                "jwt",
+                "php"
+            ],
+            "support": {
+                "issues": "https://github.com/googleapis/php-jwt/issues",
+                "source": "https://github.com/googleapis/php-jwt/tree/v7.1.0"
+            },
+            "time": "2026-06-11T17:54:14+00:00"
+        },
+        {
+            "name": "tivins/llm-lib",
+            "version": "0.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tivins/llm-lib.git",
+                "reference": "768969501940f22ba4a39fb7bdbe873f24872675"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tivins/llm-lib/zipball/768969501940f22ba4a39fb7bdbe873f24872675",
+                "reference": "768969501940f22ba4a39fb7bdbe873f24872675",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "phpstan/phpstan": "^2.2",
+                "phpunit/phpunit": "^11.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Tivins\\LlmLib\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Tivins"
+                }
+            ],
+            "support": {
+                "issues": "https://github.com/tivins/llm-lib/issues",
+                "source": "https://github.com/tivins/llm-lib/tree/v0.5.0"
+            },
+            "time": "2026-06-19T20:31:04+00:00"
+        },
+        {
+            "name": "tivins/pdow",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tivins/pdow.git",
+                "reference": "be3793c5fadf88eeb8dc5dc1aa8b29fe22249489"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tivins/pdow/zipball/be3793c5fadf88eeb8dc5dc1aa8b29fe22249489",
+                "reference": "be3793c5fadf88eeb8dc5dc1aa8b29fe22249489",
+                "shasum": ""
+            },
+            "require": {
+                "ext-pdo": "*"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Tivins\\Pdow\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Tivins",
+                    "email": "pub.git@elabo.fr"
+                }
+            ],
+            "support": {
+                "issues": "https://github.com/tivins/pdow/issues",
+                "source": "https://github.com/tivins/pdow/tree/main"
+            },
+            "time": "2026-05-09T22:11:32+00:00"
+        },
+        {
+            "name": "tivins/php-core",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tivins/php-core.git",
+                "reference": "ecd47999116aaceda9ce2e6637161eae2fb77888"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tivins/php-core/zipball/ecd47999116aaceda9ce2e6637161eae2fb77888",
+                "reference": "ecd47999116aaceda9ce2e6637161eae2fb77888",
+                "shasum": ""
+            },
+            "require": {
+                "firebase/php-jwt": "^7.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Tivins\\PhpCore\\": "src/Tivins/PhpCore/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Tivins"
+                }
+            ],
+            "support": {
+                "issues": "https://github.com/tivins/php-core/issues",
+                "source": "https://github.com/tivins/php-core/tree/v2.0.0"
+            },
+            "time": "2026-05-28T23:47:05+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {
+        "tivins/pdow": 20
+    },
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": "^8.3",
+        "ext-pdo": "*",
+        "ext-pgsql": "*"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
+}

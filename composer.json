@@ -1,0 +1,25 @@
+{
+  "name": "tivins/llm-memory",
+  "version": "0.1.1",
+  "description": "Semantic memory store for LLM applications — embed, store, recall via pgvector.",
+  "minimum-stability": "stable",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "tivins"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Tivins\\LlmMemory\\": "src/"
+    }
+  },
+  "require": {
+    "php": "^8.3",
+    "tivins/pdow": "dev-main",
+    "tivins/llm-lib": "^0.5",
+    "ext-pdo": "*",
+    "ext-pgsql": "*",
+    "tivins/php-core": "^2.0"
+  }
+}
