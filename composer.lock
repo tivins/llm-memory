@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "83f8e0964cb76ad5ad1b9acd7efef2e6",
+    "content-hash": "f31a5a621ab3de207c71ffb0efe07dac",
     "packages": [
         {
             "name": "firebase/php-jwt",
@@ -118,7 +118,7 @@
         },
         {
             "name": "tivins/pdow",
-            "version": "dev-main",
+            "version": "v0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tivins/pdow.git",
@@ -133,7 +133,6 @@
             "require": {
                 "ext-pdo": "*"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -152,7 +151,7 @@
             ],
             "support": {
                 "issues": "https://github.com/tivins/pdow/issues",
-                "source": "https://github.com/tivins/pdow/tree/main"
+                "source": "https://github.com/tivins/pdow/tree/v0.1.0"
             },
             "time": "2026-05-09T22:11:32+00:00"
         },
@@ -202,9 +201,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "tivins/pdow": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
