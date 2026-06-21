@@ -25,6 +25,7 @@ class MemoryTools
         private readonly ?string $recallDescription = null,
         private readonly ?string $forgetDescription = null,
         private readonly ?string $countDescription = null,
+        private readonly ?float $minRerankScore = null,
     ) {
     }
 
@@ -132,7 +133,12 @@ class MemoryTools
                     return json_encode(['error' => 'query is required']);
                 }
 
-                $results = $this->memory->recall($this->collection, $query, (int) $topN);
+                $results = $this->memory->recall(
+                    $this->collection,
+                    $query,
+                    (int) $topN,
+                    minRerankScore: $this->minRerankScore,
+                );
 
                 if ($results === []) {
                     return json_encode(['results' => [], 'message' => 'No memories found.']);

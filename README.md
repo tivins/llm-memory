@@ -76,7 +76,9 @@ Collections are typically namespaced (`user:{id}`, `{app}:{scope}`). See `exampl
 | :--- | :--- |
 | `ensureCollection(id, model, dim)` | Create a collection if it doesn't exist |
 | `remember(collection, content, kind?, metadata?)` | Store a text fragment (embeds automatically, deduplicates) |
-| `recall(collection, query, topN?, annTopK?)` | Retrieve relevant entries (ANN + optional rerank) |
+| `rememberMany(collection, items)` | Batch store — one embedding call for N fragments |
+| `recall(collection, query, topN?, annTopK?, minRerankScore?)` | Retrieve relevant entries (ANN + optional rerank) |
+| `recallAnnOnly(collection, query, topN?)` | ANN search only — skips rerank even when a reranker is configured |
 | `listEntries(collection, limit?, offset?, idFrom?, idTo?)` | List entries (latest N or ID range) |
 | `getById(id)` | Fetch a single entry by ID |
 | `forget(id)` | Soft-delete a single entry (any collection) |

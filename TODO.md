@@ -2,11 +2,14 @@
 
 ## Next
 
-- [ ] HNSW index creation (requires known dimension; currently deferred until first `ensureCollection` call)
 - [ ] `reindex(collection)` — re-embed all entries after model change
-- [ ] `recallAnnOnly()` — skip rerank for low-latency use cases
-- [ ] Batch `remember()` — embed N texts in a single HTTP call
-- [ ] `minRerankScore` threshold to filter noise from recall results
+
+## Done (0.4.0)
+
+- [x] HNSW index creation in `ensureCollection()`
+- [x] `recallAnnOnly()` — skip rerank for low-latency use cases
+- [x] Batch `rememberMany()` — embed N texts in a single HTTP call
+- [x] `minRerankScore` threshold to filter noise from recall results
 
 ## Done (0.3.0)
 

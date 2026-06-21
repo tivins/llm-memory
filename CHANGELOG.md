@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-06-21
+
+### Added
+
+- HNSW index per collection in `ensureCollection()` (partial index, cosine distance).
+- `MemoryStore::recallAnnOnly()` — ANN search without reranking.
+- Optional `minRerankScore` on `recall()` to filter low-confidence rerank hits.
+- `MemoryStore::rememberMany()` — batch store with a single embedding HTTP call.
+- Optional `minRerankScore` on `MemoryTools` (applied to `memory_search`).
+
 ## [0.3.0] - 2026-06-21
 
 ### Added

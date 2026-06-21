@@ -170,6 +170,112 @@ final class MemoryStoreTest extends TestCase
         self::assertSame(0.95, $results[0]->rerankScore);
     }
 
+    #[Test]
+    public function recallAnnOnlySkipsReranker(): void
+    {
+        $embedder = new StubLLM();
+        $embedder->enqueueEmbeddings($this->embeddingFor('fact A'));
+        $embedder->enqueueEmbeddings($this->embeddingFor('fact B'));
+        $embedder->enqueueEmbeddings($this->embeddingFor('fact B'));
+
+        $reranker = new StubLLM();
+        $reranker->enqueueRerank(new RerankResponse(
+            model: 'stub-rerank',
+            usage: new Usage(0, 0, 0),
+            results: [new RerankResult(index: 0, relevanceScore: 0.95)],
+        ));
+
+        $memory = new MemoryStore($this->db, $embedder, $reranker);
+        $memory->remember($this->collection, 'fact A');
+        $memory->remember($this->collection, 'fact B');
+
+        $results = $memory->recallAnnOnly($this->collection, 'fact B', topN: 1);
+        self::assertCount(1, $results);
+        self::assertNull($results[0]->rerankScore);
+    }
+
+    #[Test]
+    public function recallFiltersByMinRerankScore(): void
+    {
+        $embedder = new StubLLM();
+        $embedder->enqueueEmbeddings($this->embeddingFor('fact A'));
+        $embedder->enqueueEmbeddings($this->embeddingFor('fact B'));
+        $embedder->enqueueEmbeddings($this->embeddingFor('fact B'));
+
+        $reranker = new StubLLM();
+        $reranker->enqueueRerank(new RerankResponse(
+            model: 'stub-rerank',
+            usage: new Usage(0, 0, 0),
+            results: [
+                new RerankResult(index: 0, relevanceScore: 0.95),
+                new RerankResult(index: 1, relevanceScore: 0.20),
+            ],
+        ));
+
+        $memory = new MemoryStore($this->db, $embedder, $reranker);
+        $memory->remember($this->collection, 'fact A');
+        $memory->remember($this->collection, 'fact B');
+
+        $results = $memory->recall(
+            $this->collection,
+            'fact B',
+            topN: 2,
+            annTopK: 2,
+            minRerankScore: 0.5,
+        );
+
+        self::assertCount(1, $results);
+        self::assertSame(0.95, $results[0]->rerankScore);
+    }
+
+    #[Test]
+    public function rememberManyEmbedsInOneCall(): void
+    {
+        $texts = ['alpha memory', 'beta memory', 'gamma memory'];
+        $embedder = new StubLLM();
+        $embedder->enqueueEmbeddings(new EmbeddingResponse(
+            model: 'stub',
+            usage: new Usage(0, 0, 0),
+            embeddings: [
+                new Embedding(0, $this->vectorFor($texts[0])),
+                new Embedding(1, $this->vectorFor($texts[1])),
+                new Embedding(2, $this->vectorFor($texts[2])),
+            ],
+        ));
+
+        $memory = new MemoryStore($this->db, $embedder);
+        $entries = $memory->rememberMany($this->collection, [
+            ['content' => $texts[0], 'kind' => 'fact'],
+            ['content' => $texts[1]],
+            ['content' => $texts[2], 'metadata' => ['source' => 'batch']],
+        ]);
+
+        self::assertCount(3, $entries);
+        self::assertSame($texts, array_map(fn ($entry) => $entry->content, $entries));
+        self::assertSame('fact', $entries[0]->kind);
+        self::assertSame(['source' => 'batch'], $entries[2]->metadata);
+        self::assertSame(3, $memory->count($this->collection));
+    }
+
+    #[Test]
+    public function ensureCollectionCreatesHnswIndex(): void
+    {
+        $collection = 'test:hnsw:' . uniqid('', true);
+        $this->memory->ensureCollection($collection, 'stub', self::EMBED_DIM);
+
+        $indexName = 'entries_hnsw_' . substr(hash('sha256', $collection), 0, 16);
+        $row = $this->db->query(
+            'SELECT indexname FROM pg_indexes
+             WHERE schemaname = current_schema() AND indexname = :name',
+            ['name' => $indexName],
+        )->fetch();
+
+        self::assertNotNull($row);
+        self::assertSame($indexName, $row->indexname);
+
+        $this->db->query('DROP INDEX IF EXISTS ' . $indexName);
+    }
+
     /**
      * @param list<string> $texts
      */
