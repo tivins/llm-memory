@@ -62,7 +62,7 @@ class MemoryStore
                 'UPDATE entries SET metadata = :meta, updated_at = now() WHERE id = :id',
                 ['meta' => json_encode($metadata ?? new \stdClass()), 'id' => $existing->id],
             );
-            return $this->getById((int) $existing->id);
+            return $this->requireById((int) $existing->id);
         }
 
         $response = $this->embedder->embeddings(
@@ -167,6 +167,15 @@ class MemoryStore
         );
     }
 
+    public function forgetInCollection(string $collection, int $id): bool
+    {
+        return $this->db->query(
+            'UPDATE entries SET deleted_at = now()
+             WHERE id = :id AND collection_id = :col AND deleted_at IS NULL',
+            ['id' => $id, 'col' => $collection],
+        )->rowCount() > 0;
+    }
+
     public function forgetCollection(string $collection): void
     {
         $this->db->query(
@@ -184,16 +193,65 @@ class MemoryStore
         )->fetchField();
     }
 
-    private function getById(int $id): Entry
+    /**
+     * @return list<Entry>
+     */
+    public function listEntries(
+        string $collection,
+        int $limit = 10,
+        int $offset = 0,
+        ?int $idFrom = null,
+        ?int $idTo = null,
+    ): array {
+        if ($idFrom !== null && $idTo !== null) {
+            $rows = $this->db->query(
+                'SELECT id, collection_id, content, kind, metadata, content_hash,
+                        created_at::text, updated_at::text, deleted_at::text
+                 FROM entries
+                 WHERE collection_id = :col AND deleted_at IS NULL
+                   AND id BETWEEN :from AND :to
+                 ORDER BY id
+                 LIMIT :limit OFFSET :offset',
+                [
+                    'col'    => $collection,
+                    'from'   => $idFrom,
+                    'to'     => $idTo,
+                    'limit'  => $limit,
+                    'offset' => $offset,
+                ],
+            )->fetchAll();
+        } else {
+            $rows = $this->db->query(
+                'SELECT id, collection_id, content, kind, metadata, content_hash,
+                        created_at::text, updated_at::text, deleted_at::text
+                 FROM entries
+                 WHERE collection_id = :col AND deleted_at IS NULL
+                 ORDER BY id DESC
+                 LIMIT :limit OFFSET :offset',
+                ['col' => $collection, 'limit' => $limit, 'offset' => $offset],
+            )->fetchAll();
+            $rows = array_reverse($rows);
+        }
+
+        return array_map(self::rowToEntry(...), $rows);
+    }
+
+    public function getById(int $id): ?Entry
     {
         $row = $this->db->query(
             'SELECT id, collection_id, content, kind, metadata, content_hash,
                     created_at::text, updated_at::text, deleted_at::text
              FROM entries WHERE id = :id',
             ['id' => $id],
-        )->fetch() ?? throw new \RuntimeException("Entry $id not found");
+        )->fetch();
 
-        return self::rowToEntry($row);
+        return $row !== null ? self::rowToEntry($row) : null;
+    }
+
+    private function requireById(int $id): Entry
+    {
+        return $this->getById($id)
+            ?? throw new \RuntimeException("Entry $id not found");
     }
 
     private static function rowToEntry(object $row): Entry

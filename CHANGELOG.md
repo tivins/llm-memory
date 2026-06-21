@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-06-21
+
+### Added
+
+- `MemoryStore::listEntries()` — paginated listing with optional ID range filter.
+- `MemoryStore::forgetInCollection()` — soft-delete scoped to a collection (returns `bool`).
+- `MemoryStore::getById()` — public lookup by entry ID.
+- `Entry::toArray()` and `RecallResult::toArray()` — JSON-friendly DTO serialization.
+- PHPUnit test suite with `StubLLM` (no llama.cpp required for unit/integration tests).
+
 ## [0.1.1] - 2026-06-21
 
 ### Added

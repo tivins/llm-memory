@@ -8,10 +8,17 @@
 - [ ] Batch `remember()` — embed N texts in a single HTTP call
 - [ ] `minRerankScore` threshold to filter noise from recall results
 
+## Done (0.2.0)
+
+- [x] `listEntries()` — paginated listing with optional ID range
+- [x] `forgetInCollection()` — collection-scoped soft delete
+- [x] `getById()` — public entry lookup
+- [x] `Entry::toArray()` / `RecallResult::toArray()` — DTO serialization
+- [x] PHPUnit test suite with `StubLLM`
+
 ## Later
 
 - [ ] Hybrid search (BM25 full-text + ANN) for names, codes, dates
 - [ ] Async embed via NULL embedding + background worker
 - [ ] Collection-level stats (entry count, avg distance, last updated)
 - [ ] TTL / auto-expire entries
-- [ ] PHPUnit test suite with `StubLLM`

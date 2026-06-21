@@ -1,5 +1,6 @@
 .env
 vendor/
+.phpunit.cache/
 .cursor/
 .idea/
 tmp/

@@ -60,10 +60,21 @@ $memory->forgetCollection('user:42');
 | `ensureCollection(id, model, dim)` | Create a collection if it doesn't exist |
 | `remember(collection, content, kind?, metadata?)` | Store a text fragment (embeds automatically, deduplicates) |
 | `recall(collection, query, topN?, annTopK?)` | Retrieve relevant entries (ANN + optional rerank) |
-| `forget(id)` | Soft-delete a single entry |
+| `listEntries(collection, limit?, offset?, idFrom?, idTo?)` | List entries (latest N or ID range) |
+| `getById(id)` | Fetch a single entry by ID |
+| `forget(id)` | Soft-delete a single entry (any collection) |
+| `forgetInCollection(collection, id)` | Soft-delete within a collection; returns `false` if not found |
 | `forgetCollection(id)` | Soft-delete all entries in a collection |
 | `count(collection)` | Count active entries in a collection |
 | `migrate()` | Run SQL migrations |
+
+## Testing
+
+```bash
+composer test
+```
+
+Integration tests require PostgreSQL with pgvector (see `install.md`). Unit tests for DTOs run without a database. Embedding/rerank calls use `StubLLM` from llm-lib — no llama.cpp server needed.
 
 ## Dependencies
 
