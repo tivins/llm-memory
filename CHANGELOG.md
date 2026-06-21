@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-06-21
+
+### Added
+
+- `Tivins\LlmMemory\Tools\MemoryTools` — four LLM tools (`memory_store`, `memory_search`, `memory_forget`, `memory_count`) wired to `MemoryStore`.
+- Optional `metadata` parameter on `memory_store`.
+- Configurable tool names, default `top_n`, and descriptions.
+- `examples/agent.php` — one agent turn storing a memory via tools (StubLLM + PostgreSQL).
+
 ## [0.2.0] - 2026-06-21
 
 ### Added

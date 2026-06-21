@@ -8,6 +8,11 @@
 - [ ] Batch `remember()` — embed N texts in a single HTTP call
 - [ ] `minRerankScore` threshold to filter noise from recall results
 
+## Done (0.3.0)
+
+- [x] `MemoryTools` — four LLM tools for agent integration
+- [x] `examples/agent.php` — agent demo with memory tools
+
 ## Done (0.2.0)
 
 - [x] `listEntries()` — paginated listing with optional ID range

@@ -49,9 +49,26 @@ foreach ($results as $hit) {
 }
 
 // Forget
-$memory->forget($entryId);
+$memory->forgetInCollection('user:42', $entryId);
 $memory->forgetCollection('user:42');
 ```
+
+## Agent integration
+
+Wire memory tools into an [llm-lib](https://github.com/tivins/llm-lib) agent:
+
+```php
+use Tivins\LlmLib\Agent;
+use Tivins\LlmLib\ToolRegistry;
+use Tivins\LlmMemory\Tools\MemoryTools;
+
+$memoryTools = new MemoryTools($memory, collection: 'user:42');
+$agent = new Agent($chatLlm, new ToolRegistry(...$memoryTools->all()));
+
+$result = $agent->runTurn($conversation, $options);
+```
+
+Collections are typically namespaced (`user:{id}`, `{app}:{scope}`). See `examples/agent.php` for a full runnable demo.
 
 ## API
 
